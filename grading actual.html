@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Grade Calculator</title>
+</head>
+<body>
+
+    <h3>Enter Score:</h3>
+    <input id="scoreInput" type="number">
+
+    <button id="calcBtn">Calculate Grade</button>
+
+    <p id="result">Grade: </p>
+
+    <script>
+        function calculateGrade() {
+            let score = Math.trunc(document.getElementById("scoreInput").valueAsNumber);
+            let grade = "";
+
+            if (isNaN(score) || score < 0 || score > 100) {
+                grade = "Invalid score!";
+            } else if (score >= 97) grade = "A+";
+            else if (score >= 93) grade = "A";
+            else if (score >= 90) grade = "A-";
+            else if (score >= 87) grade = "B+";
+            else if (score >= 83) grade = "B";
+            else if (score >= 80) grade = "B-";
+            else if (score >= 77) grade = "C+";
+            else if (score >= 73) grade = "C";
+            else if (score >= 70) grade = "C-";
+            else if (score >= 67) grade = "D+";
+            else if (score >= 63) grade = "D";
+            else if (score >= 60) grade = "D-";
+            else grade = "F";
+
+            document.getElementById("result").innerHTML = "Grade: " + grade;
+        }
+
+        document.getElementById("calcBtn")
+                .addEventListener("click", calculateGrade);
+    </script>
+
+</body>
+</html>
